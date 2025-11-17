@@ -1,9 +1,8 @@
 # RISC-V Stored-Program Concept Demonstration
-
-This project demonstrates the stored-program concept by implementing a simple RISC-V assembly program that computes the sum of integers from 1 to N, tracks instruction/memory counters, and analyzes execution traces.
+### CAO Assignment - ```Bhavishya Maheshwari```
+This project shows the stored-program concept using a simple RISC-V assembly program. The program calculates the sum of integers from 1 to N, keeps track of different instruction and memory operation counts, and produces an execution trace that you can analyze using Python.
 
 ## Project Structure
-
 ```
 .
 ├── sum.s              # RISC-V assembly program
@@ -14,66 +13,65 @@ This project demonstrates the stored-program concept by implementing a simple RI
 └── README.md          # This file
 ```
 
-## Components
 
-### (a) RISC-V Program: Sum of 1..N
+## RISC-V Program (sum.s)
 
-**File:** `sum.s`
+This assembly program:
 
-The program:
-- Reads N from `.data` section (default: N=10)
-- Computes S = 1 + 2 + ... + N
-- Handles N=0 correctly (returns 0)
-- Stores the result in memory location `sum`
-- Tracks instruction/memory counters:
-  - `total_instr`: Total instructions executed
-  - `total_loads`: Total load operations
-  - `total_stores`: Total store operations
-  - `total_branches`: Total branches taken
+- Reads **N** from the `.data` section (default: N = 10)
+- Computes **1 + 2 + ... + N**
+- Handles the case **N = 0** properly
+- Stores the result in memory under the label `sum`
+- Maintains counters in memory:
+  - `total_instr` — total instructions executed
+  - `total_loads` — number of `lw` instructions
+  - `total_stores` — number of `sw` instructions
+  - `total_branches` — number of times a branch was taken
 
-### (b) Instruction/Memory Counters
+You can check all of these in the Data Segment after the program finishes.
 
-The assembly program maintains counters in memory that track:
-- **Total instructions**: Calculated based on loop iterations
-- **Total loads**: Counts all `lw` (load word) instructions
-- **Total stores**: Counts all `sw` (store word) instructions
-- **Total branches taken**: Counts conditional branches that are taken
+## Instruction & Memory Counters
 
-After execution, inspect the Data Segment in RARS/Venus to see the counter values.
+The counters help you understand how the program behaves:
 
-### (c) Execution Trace
+- **Total Instructions:** Based on loop iterations and overhead
+- **Loads:** Counts each `lw`
+- **Stores:** Counts each `sw`
+- **Branches:** Counts each taken branch (e.g., during loops)
 
-**File:** `trace.csv`
+These can be viewed directly after running the program.
+
+## Execution Trace (trace.csv)
 
 To generate the trace:
-1. Open `sum.s` in RARS (RISC-V Assembler and Runtime Simulator) or Venus
+
+1. Open `sum.s` in **RARS** or **Venus**
 2. Assemble and run the program
 3. Enable instruction tracing/logging
-4. Export the trace to CSV format with columns:
-   - `step`: Instruction execution step number
-   - `pc`: Program counter (hex or decimal)
-   - `instr`: Instruction mnemonic
-   - `reg_written`: Register written (if any)
-   - `mem_access`: Memory access (address, type)
+4. Export the trace as `trace.csv` with these columns:
+   - `step` — execution step number
+   - `pc` — program counter
+   - `instr` — instruction mnemonic
+   - `reg_written` — register written (if any)
+   - `mem_access` — load/store details (if any)
 
-**RARS Instructions:**
-- Go to Tools → Instruction Counter
-- Run the program
-- Export trace data
+### Using RARS
+Tools → Instruction Counter → Run → Export trace
 
-**Venus Instructions:**
-- Use the built-in trace/logging features
-- Export execution log to CSV
+### Using Venus
+Use its built-in execution logging and export options.
 
-### (d) Python Trace Analytics & Plot
+## Python Trace Analysis (analyze_trace.py)
 
-**File:** `analyze_trace.py`
+The script:
 
-The Python script:
-- Parses `trace.csv`
-- Categorizes instructions (ALU/Load/Store/Branch/Other)
-- Generates `histogram.png`: Histogram of instruction categories
-- Generates `pc_plot.png`: Line plot of PC vs step index (visualizes control flow)
+- Loads the trace from `trace.csv`
+- Categorizes instructions (ALU, load, store, branch, other)
+- Creates two plots:
+  - `histogram.png` — showing how many of each instruction category executed
+  - `pc_plot.png` — showing PC changes over time (useful for visualizing loops and jumps)
+
+### Requirements
 
 **Requirements:**
 ```bash
@@ -82,13 +80,8 @@ pip install matplotlib
 
 **Usage:**
 ```bash
-python3 analyze_trace.py [trace.csv]
+python analyze_trace.py [trace.csv]
 ```
-
-If no filename is provided, it defaults to `trace.csv`.
-
-### (e) Reflection
-
 The stored-program concept is demonstrated through:
 
 1. **Program as Data**: The assembly instructions are stored in memory alongside data, showing that both instructions and data share the same memory space.
@@ -119,7 +112,7 @@ The stored-program concept is demonstrated through:
 ### Step 3: Analyze Trace
 
 ```bash
-python3 analyze_trace.py trace.csv
+python analyze_trace.py trace.csv
 ```
 
 This will generate:
@@ -145,14 +138,3 @@ For N=10:
 ## Notes
 
 - The trace.csv format should match: `step,pc,instr,reg_written,mem_access`
-- If trace.csv is not available, the Python script will provide instructions
-- The assembly counters provide approximate counts; the trace provides exact counts
-- PC values in trace.csv can be in hex (0x...) or decimal format
-
-## Rubric Checklist
-
-- ✅ **Correctness (4)**: Program correctly computes sum, handles N=0
-- ✅ **Counters (2)**: Tracks total instructions, loads, stores, branches
-- ✅ **Analysis/Plots (3)**: Generates histogram and PC plot
-- ✅ **Clarity (1)**: README with clear instructions
-
