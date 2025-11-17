@@ -1,0 +1,60 @@
+step,pc,instr,reg_written,mem_access
+0,0x00400000,la t4 total_instr,t4,0x10010000
+1,0x00400004,sw zero 0(t4),,0x10010000 store
+2,0x00400008,la t4 total_loads,t4,0x10010004
+3,0x0040000c,sw zero 0(t4),,0x10010004 store
+4,0x00400010,la t4 total_stores,t4,0x10010008
+5,0x00400014,sw zero 0(t4),,0x10010008 store
+6,0x00400018,la t4 total_branches,t4,0x1001000c
+7,0x0040001c,sw zero 0(t4),,0x1001000c store
+8,0x00400020,la t0 sum,t0,0x10010010
+9,0x00400024,sw zero 0(t0),,0x10010010 store
+10,0x00400028,la t0 N,t0,0x10010014
+11,0x0040002c,lw t1 0(t0),t1,0x10010014 load
+12,0x00400030,la t4 total_loads,t4,0x10010004
+13,0x00400034,lw t5 0(t4),t5,0x10010004 load
+14,0x00400038,addi t5 t5 1,t5,
+15,0x0040003c,sw t5 0(t4),,0x10010004 store
+16,0x00400040,addi t2 zero 0,t2,
+17,0x00400044,addi t3 zero 1,t3,
+18,0x00400048,beq t1 zero done,,
+19,0x0040004c,add t2 t2 t3,t2,
+20,0x00400050,addi t3 t3 1,t3,
+21,0x00400054,ble t3 t1 loop,,
+22,0x0040004c,add t2 t2 t3,t2,
+23,0x00400050,addi t3 t3 1,t3,
+24,0x00400054,ble t3 t1 loop,,
+25,0x0040004c,add t2 t2 t3,t2,
+26,0x00400050,addi t3 t3 1,t3,
+27,0x00400054,ble t3 t1 loop,,
+28,0x0040004c,add t2 t2 t3,t2,
+29,0x00400050,addi t3 t3 1,t3,
+30,0x00400054,ble t3 t1 loop,,
+31,0x0040004c,add t2 t2 t3,t2,
+32,0x00400050,addi t3 t3 1,t3,
+33,0x00400054,ble t3 t1 loop,,
+34,0x0040004c,add t2 t2 t3,t2,
+35,0x00400050,addi t3 t3 1,t3,
+36,0x00400054,ble t3 t1 loop,,
+37,0x0040004c,add t2 t2 t3,t2,
+38,0x00400050,addi t3 t3 1,t3,
+39,0x00400054,ble t3 t1 loop,,
+40,0x0040004c,add t2 t2 t3,t2,
+41,0x00400050,addi t3 t3 1,t3,
+42,0x00400054,ble t3 t1 loop,,
+43,0x0040004c,add t2 t2 t3,t2,
+44,0x00400050,addi t3 t3 1,t3,
+45,0x00400054,ble t3 t1 loop,,
+46,0x00400058,la t4 total_branches,t4,0x1001000c
+47,0x0040005c,lw t5 0(t4),t5,0x1001000c load
+48,0x00400060,add t5 t5 t1,t5,
+49,0x00400064,sw t5 0(t4),,0x1001000c store
+50,0x00400068,la t0 sum,t0,0x10010010
+51,0x0040006c,sw t2 0(t0),,0x10010010 store
+52,0x00400070,la t4 total_stores,t4,0x10010008
+53,0x00400074,lw t5 0(t4),t5,0x10010008 load
+54,0x00400078,addi t5 t5 1,t5,
+55,0x0040007c,sw t5 0(t4),,0x10010008 store
+56,0x00400080,li a7 10,a7,
+57,0x00400084,ecall,,
+
